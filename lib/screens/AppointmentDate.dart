@@ -54,17 +54,20 @@ class AppointmentDateState extends State<AppointmentDate> {
                       borderRadius: BorderRadius.circular(5.0)),
                   elevation: 4.0,
                   onPressed: () {
+                    final now = DateTime.now();
+                    final today = DateTime(now.year, now.month, now.day);
                     DatePicker.showDatePicker(context,
                         theme: DatePickerTheme(
                           containerHeight: 210.0,
                         ),
                         showTitleActions: true,
-                        minTime: DateTime.now(),
-                        maxTime: DateTime(2022, 12, 31), onConfirm: (date) {
+                        minTime: today,
+                        maxTime: DateTime(today.year + 1, 12, 31),
+                        onConfirm: (date) {
                       print('confirm $date');
                       _date = '${date.day} / ${date.month} / ${date.year} ';
                       setState(() {});
-                    }, currentTime: DateTime.now(), locale: LocaleType.en);
+                    }, currentTime: today, locale: LocaleType.en);
                   },
                   child: Container(
                     alignment: Alignment.center,
