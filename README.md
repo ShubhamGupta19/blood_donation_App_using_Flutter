@@ -1,16 +1,47 @@
-# blooddonation
+# Blood Donation App
 
-A new Flutter application.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart 2](https://img.shields.io/badge/Dart-2-0175C2) ![Prototype](https://img.shields.io/badge/Appointment%20UI-Prototype-A62946)
 
-## Getting Started
+A Flutter prototype for exploring both sides of a blood donation appointment. Donors choose a location and a time. Organization staff review sample requests and open a confirmation dialog.
 
-This project is a starting point for a Flutter application.
+## Two ways to explore the app
 
-A few resources to get you started if this is your first Flutter project:
+```mermaid
+flowchart TD
+  subgraph Donor
+    A[Home] --> B[Choose a location]
+    B --> C[Select date and time]
+    C --> D[Confirmation screen]
+  end
+  subgraph Organization
+    E[Organization home] --> F[Appointment list]
+    F --> G[Review request]
+    G --> H[Accept dialog]
+  end
+```
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+The two paths use local example data. Booking a slot on the donor screen does not create a live request in the organization list.
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Explore | Start with | What to look for |
+| --- | --- | --- |
+| Donor | [Choose a location](lib/screens/CreateAppointment.dart) | Select a sample organization to open the date and time controls. |
+| Scheduling | [Appointment picker](lib/screens/AppointmentDate.dart) | Select a date from today through December 31 of next year, then choose a time. |
+| Organization | [Appointment list](lib/screens/AppointmentsListOrg.dart) | Open a sample request to see its details. |
+| Review | [Appointment review](lib/screens/ReviewAppointment.dart) | Inspect the confirmation dialog and its response controls. |
+
+## Run locally
+
+Use a Flutter SDK with Dart 2.7 or later in the Dart 2 series. The [dependency manifest](pubspec.yaml) pins legacy packages, including `flutter_datetime_picker`, and excludes Dart 3.
+
+```sh
+git clone https://github.com/ShubhamGupta19/blood_donation_App_using_Flutter.git
+cd blood_donation_App_using_Flutter
+flutter pub get
+flutter run
+```
+
+Start an emulator or connect a device before running the app. [The route map](lib/main.dart) lists the welcome, profile, donor and organization screens.
+
+## Check the appointment picker
+
+Open the donor appointment flow. Confirm that today is selectable, yesterday is unavailable, and a date in the next calendar year can be chosen. Pick a time and continue to the confirmation screen.
