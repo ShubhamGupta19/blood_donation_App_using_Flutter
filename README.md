@@ -6,15 +6,13 @@ A Flutter prototype for exploring both sides of a blood donation appointment. Do
 
 [Example](#try-the-example) · [Architecture](#two-ways-to-explore-the-app) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
 
-## Tech stack flow
-
-![Flutter · Dart to Flutter date picker to Flutter widgets](docs/tech-stack-flow.svg)
-
 ## Try the example
 
 Try the donor flow by choosing a location, date, and time. Then open the organization view and use its sample requests to try the confirmation dialog.
 
-## Two ways to explore the app
+## System architecture
+
+### Two ways to explore the app
 
 ```mermaid
 flowchart TD
@@ -38,6 +36,14 @@ The two paths use local example data. Booking a slot on the donor screen does no
 | Scheduling | [Appointment picker](lib/screens/AppointmentDate.dart) | Select a date from today through December 31 of next year, then choose a time. |
 | Organization | [Appointment list](lib/screens/AppointmentsListOrg.dart) | Open a sample request to see its details. |
 | Review | [Appointment review](lib/screens/ReviewAppointment.dart) | Inspect the confirmation dialog and its response controls. |
+
+## Tech stack flow
+
+![Flutter · Dart to Flutter date picker to Flutter widgets](docs/tech-stack-flow.svg)
+
+## Validation
+
+Test both the donor and organization paths with sample data. Check that the appointment picker excludes yesterday and accepts dates into the next calendar year.
 
 ## Run locally
 
