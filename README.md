@@ -4,6 +4,12 @@
 
 A Flutter prototype for exploring both sides of a blood donation appointment. Donors choose a location and a time. Organization staff review sample requests and open a confirmation dialog.
 
+[Example](#try-the-example) · [Architecture](#two-ways-to-explore-the-app) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
+
+## Try the example
+
+Try the donor flow by choosing a location, date, and time. Then open the organization view and use its sample requests to try the confirmation dialog.
+
 ## Two ways to explore the app
 
 ```mermaid
@@ -45,3 +51,7 @@ Start an emulator or connect a device before running the app. [The route map](li
 ## Check the appointment picker
 
 Open the donor appointment flow. Confirm that today is selectable, yesterday is unavailable, and a date in the next calendar year can be chosen. Pick a time and continue to the confirmation screen.
+
+## Trade-offs
+
+The organization screens use sample requests. The walkthrough demonstrates screen navigation and date selection.
